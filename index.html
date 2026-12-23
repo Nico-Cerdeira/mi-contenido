@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#2459e0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,7 +21,8 @@
   --prog:light-dark(#6527cf,#b9a0ff);--prog-s:light-dark(#ece6ff,#2c2150);--pub:light-dark(#146c36,#5fd68a);--pub-s:light-dark(#dbf5e4,#143522);--bad:light-dark(#c81e1e,#f98080)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;touch-action:manipulation;overscroll-behavior:none}
+html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0}
 body{background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden;display:flex;flex-direction:column;align-items:center}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 input,select,textarea{font:inherit;color:inherit;font-size:16px}
@@ -147,11 +148,27 @@ main{flex:1;overflow:auto;padding:16px 18px 24px;scrollbar-width:thin}
   .st{font-size:14px;font-weight:600;margin:10px 2px 0;color:var(--mut)}.st.ok{color:var(--pub)}.st.err{color:var(--bad)}.sh h3.f{font-size:14px;margin:20px 2px 0}
   .ln{display:block;width:100%;text-align:left;background:var(--card);border-radius:14px;padding:13px 14px;margin-top:8px;font-weight:600}.ln small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
   .ts{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;width:max-content;max-width:calc(100% - 24px);background:#141b2d;color:#fff;border-radius:14px;padding:12px 16px;z-index:30;display:flex;gap:14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}.m .ts{bottom:calc(152px + env(safe-area-inset-bottom))}.ts button{color:#9db8ff;font-weight:700}
+    .m,.m *{touch-action:pan-y}
+  .m main,.sh{overflow-x:hidden}.m main,.m .sh{overscroll-behavior:contain}
+  .m{--sx:max(20px,env(safe-area-inset-left),env(safe-area-inset-right))}
+  .m .top{padding:max(18px,calc(10px + env(safe-area-inset-top))) var(--sx) 18px}
+  .m main{padding:18px var(--sx) calc(112px + env(safe-area-inset-bottom))}
+  .m .sh{padding:18px var(--sx) calc(26px + env(safe-area-inset-bottom))}
+  .m nav{padding:8px var(--sx) max(14px,env(safe-area-inset-bottom))}
+  .m .fab{right:var(--sx);bottom:calc(92px + env(safe-area-inset-bottom))}
+  .m .ts{bottom:calc(164px + env(safe-area-inset-bottom));max-width:calc(100% - 40px)}
+  .m .segs{gap:7px;margin-bottom:16px}.m .segs button{font-size:12.5px;padding:10px 0 9px}
+  @media(max-width:345px){.m .segs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .m .list,.m .tray{gap:12px;grid-template-columns:minmax(0,1fr)}.m .it{padding:12px}
+  .in[type=date],.in[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
+  .in::-webkit-date-and-time-value{text-align:left}
+  .warn.h{background:var(--soft);color:var(--pri)}
+  .hoy .it{grid-template-rows:auto}.hoy .bt{grid-column:1/-1;display:flex;gap:8px;margin-top:6px}.hoy .bt button{flex:1;min-height:44px;border-radius:11px;background:var(--soft);color:var(--pri);font-weight:600;font-size:14px}.hoy .bt .p{background:var(--fill);color:#fff}
   </style>
 </div>
 <script>
 {
-const $=s=>document.querySelector(s),VER='1.0',LS={data:'micontenido-data',pend:'micontenido-pend',cfg:'micontenido-cfg'},app=$('#app');
+const $=s=>document.querySelector(s),VER='1.1',LS={data:'micontenido-data',pend:'micontenido-pend',cfg:'micontenido-cfg'},app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const P={film:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/>',car:'<rect x="3" y="5" width="12" height="14" rx="2"/><path d="M18 7v10M21 9v6"/>',img:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',brd:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',cog:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',l:'<path d="M15 18l-6-6 6-6"/>',r:'<path d="M9 18l6-6-6-6"/>'};
@@ -180,6 +197,7 @@ const wide=()=>innerWidth<720?'m':'d';let mode=wide(),tab='board',seg='listo',cv
 
 const href=u=>{u=(u||'').trim();return !u?'':/^https?:\/\//i.test(u)?u:/^[a-z]+:/i.test(u)?'':'https://'+u};
 const pend=()=>{const t=today(),n=new Date(),h=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');return live().filter(i=>i.st==='prog'&&i.date&&(i.date<t||(i.date===t&&i.time&&i.time<=h))).sort((a,b)=>a.date.localeCompare(b.date))};
+const hoyL=()=>sort(live().filter(i=>i.st==='listo'&&i.date===today()));
 const over=()=>live().filter(i=>i.st==='listo'&&i.date&&i.date<today());
 const sort=(a,k)=>a.sort((x,y)=>k==='pub'?(y.date||'').localeCompare(x.date||''):(x.date||'9').localeCompare(y.date||'9')||x.time.localeCompare(y.time));
 const drv=u=>{const m=/^https?:\/\/(?:drive|docs)\.google\.com\//.test(u=href(u))&&!/\/folders\//.test(u)&&(/\/d\/([\w-]{15,})/.exec(u)||/[?&]id=([\w-]{15,})/.exec(u));return m?m[1]:''};
@@ -193,6 +211,7 @@ const chip=(i,big)=>`<button class="chip" ${drag()} style="${sv(i.st)}" data-a="
 
 function board(){let h=cfg.url?'':`<button class="warn d0" data-a="set"><span>Conectá Google Drive para ver lo mismo en el celular y en tus compus</span>${ic('r')}</button>`;const p=pend().length,o=over().length;
  if(p)h+=`<button class="warn" data-a="ask"><span>${p===1?'1 programado sin confirmar: ¿se publicó?':p+' programados sin confirmar: ¿se publicaron?'}</span>${ic('r')}</button>`;
+ const y=hoyL().length;if(y)h+=`<button class="warn h" data-a="hoy"><span>${y===1?'Tenés 1 contenido para publicar hoy':'Tenés '+y+' contenidos para publicar hoy'}</span>${ic('r')}</button>`;
  if(o)h+=`<button class="warn o" data-a="over"><span>${o===1?'A 1 contenido listo para publicar se le pasó la fecha':'A '+o+' contenidos listos para publicar se les pasó la fecha'}</span>${ic('r')}</button>`;
  const hit=live().filter(i=>!q||norm(i.title+' '+(i.copy||'')+' '+i.notes+' '+i.fm).includes(norm(q.trim()))),by=k=>sort(hit.filter(i=>i.st===k),k);
  if(mode==='d')h+=`<div class="board">${ST.map(([k,,n])=>{const a=by(k);return `<section class="col" data-st="${k}"><h2><i class="dot" style="background:var(--${k})"></i>${n}<b>${a.length}</b></h2><div class="cl" tabindex="-1">${a.map(i=>card(i)).join('')||`<div class="none">${k==='idea'?'Anotá la primera con + Nuevo':'Nada por acá'}</div>`}</div></section>`}).join('')}</div>`;
@@ -231,7 +250,12 @@ const back=(id,b)=>{const i=get(id);if(!i)return;const u=i.updatedAt;Object.assi
 function toStatus(id,st){const i=get(id);if(i.st===st)return;if(st==='prog'&&(!i.date||i.date<today()))return whenSheet(id);move(id,st)}
 const whenBtns=(id,free)=>`<div class="ac"><button data-a="when" data-id="${id}" data-d="${today()}">Hoy</button><button data-a="when" data-id="${id}" data-d="${plus(today(),1)}">Mañana</button></div><div class="two"><div><label class="f" for="wd">Otra fecha</label><input class="in" type="date" id="wd" min="${today()}" value="${plus(today(),2)}"></div><div><label class="f" for="wt">Hora (opcional)</label><input class="in" type="time" id="wt" value="${esc(get(id).time)}"></div></div><div class="ac"><button class="p" data-a="when" data-id="${id}">Programar en esa fecha</button></div>${free?`<div class="ac"><button data-a="unwhen" data-id="${id}">Volver a Listo para publicar, sin fecha</button></div>`:''}`;
 function whenSheet(id,free){const i=get(id);sheet('¿Para cuándo?',`<p style="margin:0;font-weight:600">${esc(i.title)}</p>`+whenBtns(id,free),1)}
-function ask(){const a=pend();if(!a.length){if(asking){close();toast('Listo, todo al día')}return}
+let due=true;
+function hoySheet(skip){const a=hoyL().filter(i=>i.id!==skip);if(!a.length)return close();
+ sheet('Para publicar hoy',`<p class="cn" style="text-align:left;margin:-6px 0 12px">Tocá la tarjeta para abrirla con el copy y los links.</p><div class="list hoy">${a.map(i=>`<article class="it" data-a="open" data-id="${i.id}" tabindex="0">${cover(i)}<h3>${esc(i.title)}</h3><div class="mt"><span>${ic(FM[i.fm])}${i.fm}</span>${i.time?`<span>${ic('cal')}${esc(i.time)}</span>`:''}</div><div class="bt"><button data-a="hoyst" data-v="pub" data-id="${i.id}">Ya se publicó</button><button class="p" data-a="hoyst" data-v="prog" data-id="${i.id}">Ya lo programé</button></div></article>`).join('')}</div>`,1)}
+// una vez por entrada, después de resolver lo programado
+function daily(){if(!due)return false;due=false;if(!hoyL().length)return false;hoySheet();return true}
+function ask(){const a=pend();if(!a.length){if(asking){close();daily()||toast('Listo, todo al día')}return}
  const i=a[0];asking=true;sheet('¿Esto se publicó?',`<div class="q">${cover(i)}<h3>${esc(i.title)}</h3><p>Estaba programado para ${i.date===today()?'hoy':i.date===plus(today(),-1)?'ayer, '+long(i.date):'el '+long(i.date)}${i.time?' a las '+esc(i.time):''}.</p></div><div class="ac"><button data-a="no" data-id="${i.id}">Todavía no</button><button class="p" data-a="yes" data-id="${i.id}">Sí, se publicó</button></div>${a.length>1?`<p class="cn">Después de este, ${a.length-1} más</p>`:''}`,1);asking=true}
 
 let orig=null;function form(i){draft={...i};orig={...i};let lc=null;const L={idea:'Fecha estimada',listo:'Fecha estimada',prog:'Se publica el',pub:'Se publicó el'};
@@ -266,9 +290,9 @@ const A={
  cv:t=>{cv=t.dataset.v;paint()},now:()=>{cur=sel=today();paint()},
  mv:t=>{const n=+t.dataset.v;if(cv==='week')cur=plus(cur,7*n);else{const d=D(cur.slice(0,7)+'-01');d.setMonth(d.getMonth()+n);cur=iso(d)}sel=cur.slice(0,7)===today().slice(0,7)?today():cur;paint()},
  day:t=>{const d=t.dataset.d;if(mode==='m'){sel=d;return paint()}const a=live().filter(i=>i.date===d);if(!a.length||cv==='week')return form(blank('listo',d));sheet(long(d).replace(/^./,c=>c.toUpperCase()),`<div class="list">${a.map(i=>card(i,1)).join('')}</div><div class="ac"><button data-a="newon" data-d="${d}">+ Agregar en este día</button></div>`,1)},
- ask:()=>ask(),yes:t=>{const i=get(t.dataset.id);i.st='pub';touch(i);paint();pend().length?ask():(close(),toast('Pasó a Publicado. ¡Bien ahí!'))},no:t=>{const k=asking;whenSheet(t.dataset.id,1);asking=k},
- when:t=>{const d=t.dataset.d||$('#wd').value,k=asking;if(!d)return;const h=$('#wt').value;close();move(t.dataset.id,'prog',{date:d,time:t.dataset.d===today()&&h&&pastTime(h)?'':h});if(k&&pend().length)ask()},
- unwhen:t=>{const k=asking;close();move(t.dataset.id,'listo',{date:'',time:''});if(k&&pend().length)ask()},
+ ask:()=>ask(),yes:t=>{const i=get(t.dataset.id);i.st='pub';touch(i);paint();pend().length?ask():(close(),daily()||toast('Pasó a Publicado. ¡Bien ahí!'))},no:t=>{const k=asking;whenSheet(t.dataset.id,1);asking=k},
+ when:t=>{const d=t.dataset.d||$('#wd').value,k=asking;if(!d)return;const h=$('#wt').value;close();move(t.dataset.id,'prog',{date:d,time:t.dataset.d===today()&&h&&pastTime(h)?'':h});if(k)pend().length?ask():daily()},
+ unwhen:t=>{const k=asking;close();move(t.dataset.id,'listo',{date:'',time:''});if(k)pend().length?ask():daily()},
  over:()=>sheet('Se les pasó la fecha',`<div class="list">${over().map(i=>card(i)).join('')}</div>`,1),
  set:()=>settings(),
  conn:async()=>{let u=$('#s-url').value.trim(),k=$('#s-key').value.trim();const st=(c,t)=>{const e=$('#s-st');if(e){e.className='st '+c;e.textContent=t}};
@@ -281,11 +305,12 @@ const A={
  off:t=>{if(!t.classList.contains('y')){t.classList.add('y');t.textContent='Tocá de nuevo para desconectar';return}delete cfg.url;delete cfg.key;cfg.since=0;sy.err='';persist();close();render();toast('Desconectado. Tus datos siguen en este dispositivo')},
  exp:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'mi-contenido',items:live()},null,1)],{type:'application/json'}));a.download='mi-contenido-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)},
  imp:()=>$('#s-file').click(),
- undo:()=>{const u=undo;$('#ts').innerHTML='';undo=null;u&&u()},close:()=>close(),bg:()=>close()};
+ undo:()=>{const u=undo;$('#ts').innerHTML='';undo=null;u&&u()},hoy:()=>hoySheet(),hoyst:t=>{hoySheet(t.dataset.id);move(t.dataset.id,t.dataset.v)},close:()=>shut(),bg:()=>shut()};
+const shut=()=>{const k=asking;close();if(k)daily()};
 const pastTime=h=>{const n=new Date();return h<=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')};
 const pick=t=>{for(const b of t.parentNode.children)b.classList.toggle('on',b===t);form.sync()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||(t.dataset.a==='bg'&&e.target!==t))return;A[t.dataset.a](t)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.matches('[tabindex="0"][data-a]'))A[e.target.dataset.a](e.target)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();if(e.key==='Enter'&&e.target.matches('[tabindex="0"][data-a]'))A[e.target.dataset.a](e.target)});
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;paint()}});
 function settings(){sheet('Ajustes',`<h3 class="f">Google Drive</h3>
  <label class="f" for="s-url">URL del script</label><input class="in" id="s-url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/…/exec" value="${esc(cfg.url)}">
@@ -328,8 +353,14 @@ document.addEventListener('drop',e=>{const z=drop(e);if(!dg||!z)return;e.prevent
 document.addEventListener('dragend',()=>{dg=null;document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))});
 addEventListener('resize',()=>{if(wide()!==mode&&!$('.ov')){mode=wide();render()}});
 // al entrar: primero baja lo último (quizás ya lo marcaste en otro dispositivo) y después pregunta
-const enter=async()=>{await Promise.race([sync(),new Promise(r=>setTimeout(r,6000))]);if(!$('.ov'))ask()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)enter()});
+let away=0,day=today();
+const enter=async()=>{await Promise.race([sync(),new Promise(r=>setTimeout(r,6000))]);if($('.ov'))return;pend().length?ask():daily()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();return}
+ // si volvés de abrir un link de Drive no repite el aviso del día
+ if(day!==today()||Date.now()-away>18e5){due=true;day=today();cur=sel=day;paint()}enter()});
+// sin zoom con dos dedos (Safari ignora el viewport)
+for(const g of['gesturestart','gesturechange'])document.addEventListener(g,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 render();enter();navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker'in navigator&&(location.protocol==='https:'||TEST))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
